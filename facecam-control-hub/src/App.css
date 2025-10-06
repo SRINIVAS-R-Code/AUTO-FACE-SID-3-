@@ -2,18 +2,18 @@
 
 .app {
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #000000;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #ffffff;
 }
 
 .navbar {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
+  background: #1a1a1a;
   padding: 1rem 2rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -21,7 +21,7 @@
 
 .nav-brand h2 {
   margin: 0;
-  color: #2c3e50;
+  color: #ffffff;
   font-weight: 600;
 }
 
@@ -34,7 +34,7 @@
   padding: 0.5rem 1rem;
   border: none;
   background: transparent;
-  color: #666;
+  color: #cccccc;
   font-weight: 500;
   cursor: pointer;
   border-radius: 6px;
@@ -43,8 +43,8 @@
 
 .nav-links button:hover,
 .nav-links button.active {
-  background: #667eea;
-  color: white;
+  background: #333333;
+  color: #ffffff;
 }
 
 .main-content {
@@ -72,10 +72,11 @@
 }
 
 .current-time {
-  background: rgba(255, 255, 255, 0.2);
+  background: #333333;
   padding: 0.5rem 1rem;
   border-radius: 20px;
   font-weight: 500;
+  color: #ffffff;
 }
 
 /* Stats Grid */
@@ -87,23 +88,25 @@
 }
 
 .stat-card {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
+  background: #1a1a1a;
   padding: 1.5rem;
   border-radius: 15px;
   text-align: center;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  transition: transform 0.3s ease;
+  border: 1px solid #333333;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
 }
 
 .stat-card:hover {
   transform: translateY(-5px);
+  background: #2a2a2a;
+  border-color: #555555;
 }
 
 .stat-card h3 {
   margin: 0 0 1rem 0;
   font-size: 0.9rem;
-  opacity: 0.8;
+  color: #cccccc;
   text-transform: uppercase;
   letter-spacing: 1px;
 }
@@ -112,6 +115,7 @@
   font-size: 2.5rem;
   font-weight: 700;
   margin: 0;
+  color: #ffffff;
 }
 
 .stat-status {
@@ -123,28 +127,29 @@
 }
 
 .stat-status.active {
-  background: #4CAF50;
-  color: white;
+  background: #333333;
+  color: #ffffff;
 }
 
 .stat-status.inactive {
-  background: #f44336;
-  color: white;
+  background: #333333;
+  color: #ffffff;
 }
 
 /* Control Panel */
 .control-panel {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
+  background: #1a1a1a;
   padding: 2rem;
   border-radius: 15px;
   margin-bottom: 2rem;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid #333333;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
 }
 
 .control-panel h2 {
   margin: 0 0 1.5rem 0;
   font-size: 1.5rem;
+  color: #ffffff;
 }
 
 .control-buttons {
@@ -164,42 +169,42 @@
 }
 
 .control-btn.start {
-  background: #4CAF50;
-  color: white;
+  background: #333333;
+  color: #ffffff;
 }
 
 .control-btn.start:hover {
-  background: #45a049;
+  background: #555555;
   transform: translateY(-2px);
 }
 
 .control-btn.stop {
-  background: #f44336;
-  color: white;
+  background: #333333;
+  color: #ffffff;
 }
 
 .control-btn.stop:hover {
-  background: #da190b;
+  background: #555555;
   transform: translateY(-2px);
 }
 
 .control-btn.refresh {
-  background: #2196F3;
-  color: white;
+  background: #333333;
+  color: #ffffff;
 }
 
 .control-btn.refresh:hover {
-  background: #1976D2;
+  background: #555555;
   transform: translateY(-2px);
 }
 
 /* Tables */
 .attendance-table {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
+  background: #1a1a1a;
   border-radius: 15px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid #333333;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
 }
 
 .attendance-table table {
@@ -211,19 +216,21 @@
 .attendance-table td {
   padding: 1rem;
   text-align: left;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid #333333;
+  color: #ffffff;
 }
 
 .attendance-table th {
-  background: rgba(255, 255, 255, 0.1);
+  background: #2a2a2a;
   font-weight: 600;
   text-transform: uppercase;
   font-size: 0.8rem;
   letter-spacing: 1px;
+  color: #ffffff;
 }
 
 .attendance-table tbody tr:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: #2a2a2a;
 }
 
 /* Status indicators */
@@ -265,31 +272,33 @@
 }
 
 .user-card {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
+  background: #1a1a1a;
   padding: 1.5rem;
   border-radius: 15px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  transition: transform 0.3s ease;
+  border: 1px solid #333333;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
 }
 
 .user-card:hover {
   transform: translateY(-5px);
+  background: #2a2a2a;
+  border-color: #555555;
 }
 
 .user-card h3 {
   margin: 0 0 1rem 0;
-  color: white;
+  color: #ffffff;
   font-size: 1.2rem;
 }
 
 .user-card p {
   margin: 0.5rem 0;
-  color: rgba(255, 255, 255, 0.8);
+  color: #cccccc;
 }
 
 .user-card strong {
-  color: white;
+  color: #ffffff;
 }
 
 /* Attendance View */

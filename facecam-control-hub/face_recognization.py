@@ -26,6 +26,15 @@ class FaceRecognitionSystem:
         self.db_connection = None
         self.connect_database()
 
+        # Demo student database (works without MySQL)
+        self.demo_students = {
+            1: {"name": "John Doe", "roll_no": "CS001", "class": "Computer Science"},
+            2: {"name": "Jane Smith", "roll_no": "CS002", "class": "Computer Science"},
+            3: {"name": "Bob Johnson", "roll_no": "IT001", "class": "Information Technology"},
+            4: {"name": "Alice Brown", "roll_no": "IT002", "class": "Information Technology"},
+            5: {"name": "Charlie Wilson", "roll_no": "ME001", "class": "Mechanical Engineering"}
+        }
+
         # GUI elements
         self.root = None
         self.video_label = None
@@ -43,6 +52,7 @@ class FaceRecognitionSystem:
             print("Database connected successfully")
         except mysql.connector.Error as err:
             print(f"Database connection error: {err}")
+            print("Running in DEMO mode without database")
             self.db_connection = None
 
     def create_database_tables(self):
@@ -115,41 +125,48 @@ class FaceRecognitionSystem:
         return frame
 
     def get_student_info(self, student_id):
-        if not self.db_connection:
+        if self.db_connection:
+            # Use MySQL database
+            cursor = self.db_connection.cursor()
+            cursor.execute("SELECT * FROM students WHERE id = %s", (student_id,))
+            result = cursor.fetchone()
+            cursor.close()
+            return result
+        else:
+            # Use demo database
+            if student_id in self.demo_students:
+                student = self.demo_students[student_id]
+                return (student_id, student["name"], student["roll_no"], student["class"])
             return None
 
-        cursor = self.db_connection.cursor()
-        cursor.execute("SELECT * FROM students WHERE id = %s", (student_id,))
-        result = cursor.fetchone()
-        cursor.close()
-        return result
-
     def mark_attendance(self, student_id, name):
-        if not self.db_connection:
-            return
-
         current_date = datetime.now().date()
         current_time = datetime.now().time()
 
-        cursor = self.db_connection.cursor()
+        if self.db_connection:
+            # Use MySQL database
+            cursor = self.db_connection.cursor()
 
-        # Check if attendance already marked for today
-        cursor.execute("""
-            SELECT * FROM attendance
-            WHERE student_id = %s AND date = %s
-        """, (student_id, current_date))
-
-        if not cursor.fetchone():
-            # Mark attendance
+            # Check if attendance already marked for today
             cursor.execute("""
-                INSERT INTO attendance (student_id, name, date, time, status)
-                VALUES (%s, %s, %s, %s, %s)
-            """, (student_id, name, current_date, current_time, "Present"))
+                SELECT * FROM attendance
+                WHERE student_id = %s AND date = %s
+            """, (student_id, current_date))
 
-            self.db_connection.commit()
-            print(f"Attendance marked for {name} (ID: {student_id})")
+            if not cursor.fetchone():
+                # Mark attendance
+                cursor.execute("""
+                    INSERT INTO attendance (student_id, name, date, time, status)
+                    VALUES (%s, %s, %s, %s, %s)
+                """, (student_id, name, current_date, current_time, "Present"))
 
-        cursor.close()
+                self.db_connection.commit()
+                print(f"Attendance marked for {name} (ID: {student_id})")
+
+            cursor.close()
+        else:
+            # Demo mode - just print attendance
+            print(f"[DEMO MODE] Attendance marked for {name} (ID: {student_id}) at {current_time}")
 
     def start_camera(self):
         self.cap = cv2.VideoCapture(0)
